@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Машина таңдау</title>
+</head>
+<body>
+
+<h2>🚗 Машина таңдауға көмектесу</h2>
+
+<label>💰 Бюджетіңіз:</label>
+<select id="budget">
+  <option value="low">5 млн дейін</option>
+  <option value="mid">5–15 млн</option>
+  <option value="high">15 млн+</option>
+</select>
+
+<br><br>
+
+<label>📍 Қайда қолданасыз?</label>
+<select id="usage">
+  <option value="city">Қала</option>
+  <option value="travel">Трасса</option>
+  <option value="offroad">Жолсыз жер</option>
+</select>
+
+<br><br>
+
+<button onclick="chooseCar()">Таңдау</button>
+
+<h3 id="result"></h3>
+
+<script>
+function chooseCar() {
+    let budget = document.getElementById("budget").value;
+    let usage = document.getElementById("usage").value;
+    let result = "";
+
+    if (budget == "low") {
+        if (usage == "city") result = "Hyundai Accent";
+        else if (usage == "travel") result = "Toyota Camry 40";
+        else result = "Niva";
+    } 
+    else if (budget == "mid") {
+        if (usage == "city") result = "Kia K5";
+        else if (usage == "travel") result = "Toyota Camry 70";
+        else result = "Toyota RAV4";
+    } 
+    else {
+        if (usage == "city") result = "BMW 5 Series";
+        else if (usage == "travel") result = "Mercedes E-Class";
+        else result = "Toyota Land Cruiser";
+    }
+
+    document.getElementById("result").innerText = "✅ Ұсыныс: " + result;
+}
+</script>
+
+</body>
+</html>
